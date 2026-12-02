@@ -1,0 +1,34 @@
+## install dependencies
+pnpm install
+
+## local dev server (hot reload)
+## http://localhost:4321
+pnpm dev
+
+## production build to dist/ (includes pagefind search index)
+pnpm build
+
+## preview the production build locally
+pnpm preview
+
+## type & content check
+pnpm check
+
+## new post: no CLI needed, create a folder with index.md
+## images go in the same folder
+content/posts/<post-name>/index.md
+
+---
+title: "Post title"
+description: "One-line summary"
+publishDate: "2026-12-02T21:00:00+08:00"
+tags: ["tag1", "tag2"]
+---
+
+## new note
+content/notes/<note-name>.md
+
+---
+title: "Note title"
+publishDate: "2026-12-02T21:00:00+08:00"
+---

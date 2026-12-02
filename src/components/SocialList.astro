@@ -4,7 +4,7 @@ import { Icon } from "astro-icon/components";
 /** 
 	Uses https://www.astroicon.dev/getting-started/
 	Find icons via guide: https://www.astroicon.dev/guides/customization/#open-source-icon-sets
-	Only installed pack is: @iconify-json/mdi
+	Installed packs: @iconify-json/mdi, @iconify-json/simple-icons
 */
 const socialLinks: {
 	friendlyName: string;
@@ -13,9 +13,24 @@ const socialLinks: {
 	name: string;
 }[] = [
 	{
-		friendlyName: "Github",
-		link: "https://github.com/chrismwilliams/astro-cactus",
+		friendlyName: "E-Mail",
+		link: "mailto:kalulas41@gmail.com",
+		name: "mdi:email",
+	},
+	{
+		friendlyName: "GitHub",
+		link: "https://github.com/kalulas",
 		name: "mdi:github",
+	},
+	{
+		friendlyName: "Steam",
+		link: "https://steamcommunity.com/id/kalulas41/",
+		name: "mdi:steam",
+	},
+	{
+		friendlyName: "Zhihu",
+		link: "https://www.zhihu.com/people/chen-bo-ming-11-48",
+		name: "simple-icons:zhihu",
 	},
 ];
 ---
