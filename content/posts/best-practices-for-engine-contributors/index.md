@@ -4,6 +4,7 @@ description: "翻译自 Godot 引擎贡献指南。许多代码贡献者非常�
 slug: 13902132f155
 publishDate: "2023-07-08T17:15:26+08:00"
 tags: ["dev", "software-engineering", "godot"]
+ogImage: "/og/09-code-review.jpg"
 ---
 
 翻译自Godot引擎贡献指南，原文：[best_practices_for_engine_contributors](https://docs.godotengine.org/en/latest/contributing/development/best_practices_for_engine_contributors.html)

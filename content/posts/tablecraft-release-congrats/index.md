@@ -4,6 +4,7 @@ description: "从 21 年起经过两年断断续续的开发，TableCraft 终于
 slug: fc631eddaa53
 publishDate: "2023-05-21T23:37:56+08:00"
 tags: ["gamedev", "tools"]
+ogImage: "/og/06-tokyo-street.jpg"
 ---
 # TableCraft is finally here!
 

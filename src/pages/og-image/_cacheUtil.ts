@@ -4,8 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Update/bump version when changing markup in _ogMarkup.ts, or fonts/config in [...slug].png.ts
-const CACHE_VERSION = "v1";
+// 修改卡片布局、字体或输出格式后需升级版本号，否则会继续使用旧缓存
+const CACHE_VERSION = "v2";
 
 // Cache directory, defaults to node_modules/.astro/og-images
 const CACHE_DIR = path.join(fileURLToPath(cacheDir), "og-images");
@@ -17,21 +17,20 @@ function checkCacheDirExists() {
 	}
 }
 
-// Returns a cache key based on CACHE_VERSION, a post's title & pubDate
-function getCacheKey(title: string, pubDate: Date): string {
-	const content = `${CACHE_VERSION}-${title}-${pubDate.toISOString()}`;
+function getCacheKey(key: string): string {
+	const content = `${CACHE_VERSION}-${key}`;
 	return crypto.createHash("sha256").update(content).digest("hex").slice(0, 16);
 }
 
 // Return an OG Image from cache if it exists
-export function readCache(title: string, pubDate: Date): Buffer | null {
+export function readCache(key: string): Buffer | null {
 	checkCacheDirExists();
 
-	const cacheKey = getCacheKey(title, pubDate);
-	const cacheFilePath = path.join(CACHE_DIR, `${cacheKey}.png`);
+	const cacheKey = getCacheKey(key);
+	const cacheFilePath = path.join(CACHE_DIR, `${cacheKey}.jpg`);
 
 	if (fs.existsSync(cacheFilePath)) {
-		console.info(`Found cached OG image for: ${title}`);
+		console.info(`Found cached OG image for: ${key}`);
 		return fs.readFileSync(cacheFilePath);
 	}
 
@@ -39,7 +38,7 @@ export function readCache(title: string, pubDate: Date): Buffer | null {
 }
 
 // Save image to cache
-export function writeToCache(title: string, pubDate: Date, data: Buffer): void {
-	const cacheKey = getCacheKey(title, pubDate);
-	fs.writeFileSync(path.join(CACHE_DIR, `${cacheKey}.png`), data);
+export function writeToCache(key: string, data: Buffer): void {
+	const cacheKey = getCacheKey(key);
+	fs.writeFileSync(path.join(CACHE_DIR, `${cacheKey}.jpg`), data);
 }
