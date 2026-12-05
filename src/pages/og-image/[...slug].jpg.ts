@@ -7,7 +7,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 export async function GET(context: APIContext) {
 	const { pubDate, title } = context.props as Props;
-	const kicker = getFormattedDate(pubDate, { month: "long", weekday: "long" });
+	const kicker = getFormattedDate(pubDate, { day: "numeric", month: "long", weekday: "long" });
 	return ogResponse(await renderOgImage({ kicker, title }));
 }
 
