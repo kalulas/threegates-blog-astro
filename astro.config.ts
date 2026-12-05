@@ -3,7 +3,7 @@ import { satteri, satteriHeadingIdsPlugin } from "@astrojs/markdown-satteri";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwind from "@tailwindcss/vite";
-import { defineConfig, envField } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import robotsTxt from "astro-robots-txt";
@@ -26,6 +26,29 @@ export default defineConfig({
 	image: {
 		domains: ["webmention.io"],
 	},
+	// https://docs.astro.build/en/guides/fonts/
+	// 构建时下载并随站点一起发布（self-host）
+	// Noto Sans SC 用 npm 包 @fontsource-variable/noto-sans-sc：保留按 unicode-range 切分的中文分片，可变字重
+	fonts: [
+		{
+			name: "Noto Sans SC Variable",
+			cssVariable: "--font-noto-sans-sc",
+			provider: fontProviders.npm(),
+			options: { package: "@fontsource-variable/noto-sans-sc" },
+			weights: ["100 900"],
+			styles: ["normal"],
+			fallbacks: ["sans-serif"],
+		},
+		{
+			name: "JetBrains Mono",
+			cssVariable: "--font-jetbrains-mono",
+			provider: fontProviders.fontsource(),
+			weights: [400, 700],
+			styles: ["normal"],
+			subsets: ["latin"],
+			fallbacks: ["monospace"],
+		},
+	],
 	integrations: [
 		expressiveCode(expressiveCodeOptions),
 		icon(),

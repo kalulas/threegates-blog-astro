@@ -49,6 +49,26 @@
 	initial-value: oklch(55.27% 0.195 19.06);
 }
 
+/* 字体由 Astro Fonts API 提供（见 astro.config.ts 的 fonts） */
+@theme inline {
+	--font-sans: var(--font-noto-sans-sc);
+	--font-mono: var(--font-jetbrains-mono), var(--font-noto-sans-sc);
+}
+
+/* 代码字体不使用连字 */
+@layer base {
+	code,
+	kbd,
+	samp,
+	pre {
+		font-variant-ligatures: none;
+	}
+}
+/* Expressive Code 会把 pre > code 的样式全部 unset（且不在 layer 里），需单独覆盖 */
+:root .expressive-code pre > code {
+	font-variant-ligatures: none;
+}
+
 /* you could refactor below to use light-dark(), depending on your target audience */
 @theme {
 	--color-global-bg: oklch(98.48% 0 0);

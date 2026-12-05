@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import { WEBMENTION_PINGBACK, WEBMENTION_URL } from "astro:env/client";
 import { siteConfig } from "@/site.config";
 import type { SiteMeta } from "@/types";
@@ -17,6 +18,8 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 <meta charset="utf-8" />
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 <title>{siteTitle}</title>
+<Font cssVariable="--font-noto-sans-sc" />
+<Font cssVariable="--font-jetbrains-mono" />
 
 {/* Icons */}
 <link href="/icon.svg" rel="icon" type="image/svg+xml" />
