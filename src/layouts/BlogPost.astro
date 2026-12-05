@@ -7,6 +7,9 @@ import WebMentions from "@/components/blog/webmentions/index.astro";
 
 import BaseLayout from "./Base.astro";
 
+// 公式在构建时由 KaTeX 渲染成 HTML，还需要它的样式和字体
+import "katex/dist/katex.min.css";
+
 interface Props {
 	post: CollectionEntry<"post">;
 }
