@@ -41,6 +41,8 @@ export default defineConfig({
 			weights: ["100 900"],
 			styles: ["normal"],
 			fallbacks: ["sans-serif"],
+			// 自动生成的回退字体按中文字宽计算，会把 Arial 放大到约 2 倍，导致字体加载前英文字母明显变大、加载后闪动
+			optimizedFallbacks: false,
 		},
 		{
 			name: "JetBrains Mono",

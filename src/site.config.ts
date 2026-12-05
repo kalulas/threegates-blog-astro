@@ -60,8 +60,6 @@ export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 	defaultProps: {
 		// 行号：默认显示，终端命令类代码块不显示
 		showLineNumbers: true,
-		// 长行自动换行：https://expressive-code.com/key-features/word-wrap/
-		wrap: true,
 		overridesByLang: {
 			"bash,sh,shell,zsh,ps,powershell,cmd,bat,console": { showLineNumbers: false },
 		},
