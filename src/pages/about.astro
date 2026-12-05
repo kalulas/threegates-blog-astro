@@ -1,5 +1,6 @@
 ---
 import { Content } from "../../content/about/index.mdx";
+import Giscus from "@/components/blog/Giscus.astro";
 import PageLayout from "@/layouts/Base.astro";
 
 const meta = {
@@ -13,4 +14,5 @@ const meta = {
 	<div class="prose prose-sm prose-cactus max-w-none">
 		<Content />
 	</div>
+	<Giscus />
 </PageLayout>

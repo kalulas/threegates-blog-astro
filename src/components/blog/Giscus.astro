@@ -1,0 +1,41 @@
+---
+// Giscus 评论，配置与旧站一致（https://giscus.app 生成）
+// mapping 为 title：用页面 <title>（"标题 | ThreeGates"）匹配已有的 Discussion，所以文章标题和标题格式都不能改
+---
+
+<section class="mt-16" id="comments"></section>
+
+<script>
+	const giscusOrigin = "https://giscus.app";
+	const currentTheme = () =>
+		document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+
+	const script = document.createElement("script");
+	script.src = `${giscusOrigin}/client.js`;
+	script.async = true;
+	script.crossOrigin = "anonymous";
+	Object.assign(script.dataset, {
+		repo: "kalulas/personal-blog-comment",
+		repoId: "R_kgDOGlbE9w",
+		category: "giscus",
+		categoryId: "DIC_kwDOGlbE984CS5lk",
+		mapping: "title",
+		strict: "0",
+		reactionsEnabled: "1",
+		emitMetadata: "0",
+		inputPosition: "top",
+		theme: currentTheme(),
+		lang: "zh-CN",
+		loading: "lazy",
+	});
+	document.getElementById("comments")?.append(script);
+
+	// 跟随站点的明暗切换：data-theme 变化时通知 giscus iframe
+	new MutationObserver(() => {
+		const iframe = document.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
+		iframe?.contentWindow?.postMessage(
+			{ giscus: { setConfig: { theme: currentTheme() } } },
+			giscusOrigin,
+		);
+	}).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
