@@ -25,6 +25,9 @@ export default defineConfig({
 	site: siteConfig.url,
 	image: {
 		domains: ["webmention.io"],
+		// 响应式图片：生成 srcset/sizes，对 Markdown 图片同样生效
+		// https://docs.astro.build/en/guides/images/#responsive-image-behavior
+		layout: "constrained",
 	},
 	// https://docs.astro.build/en/guides/fonts/
 	// 构建时下载并随站点一起发布（self-host）

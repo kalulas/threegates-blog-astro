@@ -1,3 +1,4 @@
+import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import type { AstroExpressiveCodeOptions } from "astro-expressive-code";
 import type { SiteConfig } from "@/types";
 
@@ -54,6 +55,17 @@ export const menuLinks: { path: string; title: string }[] = [
 
 // https://expressive-code.com/reference/configuration/
 export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
+	// https://expressive-code.com/plugins/line-numbers/
+	plugins: [pluginLineNumbers()],
+	defaultProps: {
+		// 行号：默认显示，终端命令类代码块不显示
+		showLineNumbers: true,
+		// 长行自动换行：https://expressive-code.com/key-features/word-wrap/
+		wrap: true,
+		overridesByLang: {
+			"bash,sh,shell,zsh,ps,powershell,cmd,bat,console": { showLineNumbers: false },
+		},
+	},
 	styleOverrides: {
 		borderRadius: "4px",
 		codeFontFamily: "var(--font-jetbrains-mono), var(--font-noto-sans-sc)",
@@ -77,6 +89,6 @@ export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 		return `[data-theme="${theme.name}"]`;
 	},
 	// One dark, one light theme => https://expressive-code.com/guides/themes/#available-themes
-	themes: ["dracula", "github-light"],
+	themes: ["tokyo-night", "github-light"],
 	useThemedScrollbars: false,
 };

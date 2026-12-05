@@ -12,9 +12,9 @@ const { headings } = Astro.props;
 const toc = generateToc(headings);
 ---
 
-<details open class="lg:sticky lg:top-12 lg:order-2 lg:-me-32 lg:basis-64">
+<details open class="min-[88rem]:sticky min-[88rem]:top-12 min-[88rem]:order-2 min-[88rem]:-me-74 min-[88rem]:basis-64 min-[88rem]:shrink-0">
 	<summary class="title hover:marker:text-accent cursor-pointer text-lg">Table of Contents</summary>
-	<nav class="ms-4 lg:w-full">
+	<nav class="ms-4 min-[88rem]:w-full">
 		<ol class="mt-4">
 			{toc.map((heading) => <TOCHeading heading={heading} />)}
 		</ol>
