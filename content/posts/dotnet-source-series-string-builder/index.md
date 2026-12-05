@@ -312,7 +312,7 @@ else
 
 ### 输出字符串 ToString()
 
-ToString 方法依赖了 String 类的内部静态方法 `String.FastAllocateString`，来分配出长度为 Length 的字符串对象 **ret，**通过 unsafe 得到此目标字符串的地址 **destination_ptr。**
+ToString 方法依赖了 String 类的内部静态方法 `String.FastAllocateString`，来分配出长度为 Length 的字符串对象 **ret**，通过 unsafe 得到此目标字符串的地址 **destination_ptr**。
 
 后续首先将 **m_ChunkChars** 中的内容通过 unsafe 方式 `string.wstrcpy` 到目标字符串的 `destination_ptr + checkOffset` 位置，处理完毕后指向前一个 chunk (StringBuilder)，继续处理，直到所有 chunk 处理完毕，这样完整的字符串构建过程便完成了。
 
@@ -324,7 +324,7 @@ StringBuilder 还提供了可执行从某个位置起指定字符个数版本的
 2. 新 chunk 大小计算：此处细节比较多，新分配的一个 chunk 大小将为 `Math.Max(minBlockCharCount, Math.Min(Length, MaxChunkSize))`, 有以下这些考量
     1. 保证新分配的 chunk 满足需求 **minBlockCharCount**
     2. 保证在连续请求（Append）短字符串时，采用总体字符串长度 **Length** 能保证分配出较长的 chunk，来容纳多个短字符串
-    3. 在此基础上，通过 **MaxChunkSize（常量 8000）**保证在总体字符串较长的情况下，不会分配出特别大的 chunk，以此来保证分配内存操作保留在 small object heap，而不是 large object heap。这里两种不同 heap 的概念之前没有学习过，可以后续详细了解下。贴上源码中的两处注释以供后续参考：
+    3. 在此基础上，通过 **MaxChunkSize**（常量 8000）保证在总体字符串较长的情况下，不会分配出特别大的 chunk，以此来保证分配内存操作保留在 small object heap，而不是 large object heap。这里两种不同 heap 的概念之前没有学习过，可以后续详细了解下。贴上源码中的两处注释以供后续参考：
 
     ```csharp
     // ndp\clr\src\bcl\system\text\stringbuilder.cs:76

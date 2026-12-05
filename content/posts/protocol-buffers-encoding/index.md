@@ -116,7 +116,7 @@ protobuf的varints最多可以编码8字节数据，因为现代计算机最高�
 
 ## 支持的数据类型 wire type
 
-protocol buffer 的消息是一系列的键值对，而序列化的binary信息使用**字段序号（field number）**作为key，每个字段的名字和声明类型（指在特定语言中的类型，而不是wire type，wire type是可以在binary信息中找到的）只有在解码端可以通过消息体的类型定义（.proto，或.proto生成文件）获得。
+protocol buffer 的消息是一系列的键值对，而序列化的binary信息使用**字段序号**（field number）作为key，每个字段的名字和声明类型（指在特定语言中的类型，而不是wire type，wire type是可以在binary信息中找到的）只有在解码端可以通过消息体的类型定义（.proto，或.proto生成文件）获得。
 
 当信息被编码时，每一个键值对都被转换为一条 ***记录(record)***，包含下述内容：
 

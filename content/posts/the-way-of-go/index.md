@@ -576,7 +576,7 @@ var arrKeyValue = [5]string{3: "Chris", 4: "Ron"} // 只有索引3和4被赋予�
 ## 自定义包与可见性
 
 1. import 的一般格式：`import “包的路径或URL地址”`，非自定义本地包一般存放在\$GOROOT/src（官方包）下或​\$GOPATH/src（第三方包）下
-2. **（module mode）**用相对路径（”./”）import自定义包在module mode下不支持，可以使用从module名（在go.mod中定义）开始相对路径的方式进行import
+2. （**module mode**）用相对路径（”./”）import自定义包在module mode下不支持，可以使用从module名（在go.mod中定义）开始相对路径的方式进行import
    
     ![不开启module mode会有这样的报错](./Untitled__2.png "不开启module mode会有这样的报错")
     
@@ -584,16 +584,16 @@ var arrKeyValue = [5]string{3: "Chris", 4: "Ron"} // 只有索引3和4被赋予�
     
     这里是enable go modules integration状态
     
-3. **（module mode）**如果需要用go install / go get 来下载package，需要打开module mode
+3. （**module mode**）如果需要用go install / go get 来下载package，需要打开module mode
    
     ![提示当前modules被关闭](./Untitled_4.png "提示当前modules被关闭")
     
-4. **（module mode）**通过go env 来查看是否打开了GO MODULE MODE
+4. （**module mode**）通过go env 来查看是否打开了GO MODULE MODE
    
     ![go env输出结果](./Untitled_5.png "go env输出结果")
     
-5. **（module mode）**通过go install / go get下载的package，会被下载到$GOPATH的pkg目录下
-6. **（module mode）**要使用下载的package，需要编辑项目的go.mod（是不是IDE帮我自动编辑了我不是很清楚）
+5. （**module mode**）通过go install / go get下载的package，会被下载到$GOPATH的pkg目录下
+6. （**module mode**）要使用下载的package，需要编辑项目的go.mod（是不是IDE帮我自动编辑了我不是很清楚）
    
     ![go.mod文件内容](./Untitled_6.png "go.mod文件内容")
     

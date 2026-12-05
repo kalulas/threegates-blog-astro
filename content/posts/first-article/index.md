@@ -237,7 +237,7 @@ hexo.extend.filter.register('after_post_render', function(data) {
 2. lg-zoom: 提供图片缩放功能
 3. lg-fullscreen: 提供图片全屏预览功能
 
-三个插件都通过npm下载了.min.js文件，放置于/source/js/下，现在的**\_config.yml**如下
+三个插件都通过npm下载了.min.js文件，放置于/source/js/下，现在的 `_config.yml` 如下
 
 ```yaml
 # Plugin: lightgallery https://github.com/lzane/hexo-light-gallery
@@ -345,7 +345,7 @@ hexo.extend.helper.register('js_vendors', function() {
 
 从上文可以看到`vendors.njk`会遍历js_vendors列表，并且用拿到的每一个vendor_name去调用方法`next_vendors`，而这个方法就是在**engine.js**中注册的。
 
-`next_vendors`的逻辑就是查找vendor的相应配置，vendors字段中的内容是从主题目录下的**\_vendors.yml**这个yaml配置文件中解析出来的。
+`next_vendors`的逻辑就是查找vendor的相应配置，vendors字段中的内容是从主题目录下的 `_vendors.yml` 这个yaml配置文件中解析出来的。
 
 ```javascript
 // hexo-site-home/node_modules/hexo-theme-next/scripts/helpers/engine.js
@@ -363,8 +363,8 @@ hexo.extend.helper.register('next_vendors', function(name) {
 
 ```
 
-3. 所以如果想加一个js文件资源引用，可以考虑作为一个静态资源加入项目，并在**index.njk**就利用`next_js()`加载；也可以考虑在**next-vendors.js**代码中将这个js文件的标识符push到`vendors`里面，然后再到theme（也就是我这里使用的NexT）的**\_vendors.yml**文件里面去注册这个标识符对应的文件路径，版本等，这样想要通过cdn加载js文件也方便。
-4. 实际上针对上述方法二，这个**\_vendors.yml**是可以使用这个项目 [next-theme-plugins](https://github.com/next-theme/plugins) 生成的，我自己试过也成功了。不过对于一些小改动（比如为prism添加一个prism-download-button.js），自己做下**\_vendors.yml**的修改，加入一个条目也是很简单的，不需要安装那么多依赖项。
+3. 所以如果想加一个js文件资源引用，可以考虑作为一个静态资源加入项目，并在**index.njk**就利用`next_js()`加载；也可以考虑在**next-vendors.js**代码中将这个js文件的标识符push到`vendors`里面，然后再到theme（也就是我这里使用的NexT）的 `_vendors.yml` 文件里面去注册这个标识符对应的文件路径，版本等，这样想要通过cdn加载js文件也方便。
+4. 实际上针对上述方法二，这个 `_vendors.yml` 是可以使用这个项目 [next-theme-plugins](https://github.com/next-theme/plugins) 生成的，我自己试过也成功了。不过对于一些小改动（比如为prism添加一个prism-download-button.js），自己做下 `_vendors.yml` 的修改，加入一个条目也是很简单的，不需要安装那么多依赖项。
 
 
 
