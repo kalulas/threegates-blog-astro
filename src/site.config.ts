@@ -13,7 +13,7 @@ export const siteConfig: SiteConfig = {
 	*/
 	title: "ThreeGates",
 	// Used as both a meta property (src/components/BaseHead.astro L:31 + L:49) & the generated satori image (src/pages/og-image/_ogMarkup.ts)
-	author: "Edward Chen 陈柏铭",
+	author: "Edward Chen",
 	// Used as the default description meta property and webmanifest description
 	description: "欢迎来到 ThreeGates！ThreeGates 是一个我用于分享游戏开发知识和游戏体验的平台，希望你能在这里发现有趣的东西……",
 	// HTML lang property, found in src/layouts/Base.astro L:18 & astro.config.ts L:48
