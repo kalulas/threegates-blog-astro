@@ -1,6 +1,8 @@
 import { html } from "satori-html";
 import { siteConfig } from "@/site.config";
 
+const allowBreakAfterDots = (text: string) => text.replace(/(?<=\w)\.(?=\w)/g, ".\u200B");
+
 export const ogMarkup = ({
 	background,
 	icon,
@@ -20,7 +22,7 @@ export const ogMarkup = ({
 		></div>
 		<div tw="flex flex-col justify-end w-full h-full px-16 pb-14 text-white" style="position: relative;">
 			<p tw="text-2xl m-0 mb-4 text-[#FFE082]">${kicker}</p>
-			<h1 tw="text-6xl font-bold leading-tight m-0">${title}</h1>
+			<h1 tw="text-6xl font-bold leading-tight m-0">${allowBreakAfterDots(title)}</h1>
 			<div tw="flex items-center justify-between mt-12 text-2xl">
 				<div tw="flex items-center">
 					<img src="${icon}" style="width: 48px; height: 48px;" />

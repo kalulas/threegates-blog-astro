@@ -34,7 +34,11 @@ export async function renderOgImage({
 }): Promise<Buffer> {
 	const backgroundData = readAsset(`src/assets/og-backgrounds/${background}`);
 	// 包含背景图内容哈希，替换同名背景图时缓存才会失效
-	const backgroundHash = crypto.createHash("sha256").update(backgroundData).digest("hex").slice(0, 8);
+	const backgroundHash = crypto
+		.createHash("sha256")
+		.update(backgroundData)
+		.digest("hex")
+		.slice(0, 8);
 	const cacheKey = `${title}|${kicker}|${background}|${backgroundHash}`;
 	const cached = readCache(cacheKey);
 	if (cached) return cached;

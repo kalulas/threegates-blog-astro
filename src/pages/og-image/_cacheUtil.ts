@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // 修改卡片布局、字体或输出格式后需升级版本号，否则会继续使用旧缓存
-const CACHE_VERSION = "v2";
+const CACHE_VERSION = "v3";
 
 // Cache directory, defaults to node_modules/.astro/og-images
 const CACHE_DIR = path.join(fileURLToPath(cacheDir), "og-images");
