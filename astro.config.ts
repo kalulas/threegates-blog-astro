@@ -9,8 +9,8 @@ import icon from "astro-icon";
 import robotsTxt from "astro-robots-txt";
 import webmanifest from "astro-webmanifest";
 import { satteriAdmonitionsPlugin } from "./src/plugins/admonitions";
-import { satteriKatexPlugin } from "./src/plugins/katex";
 import { satteriGithubCardPlugin } from "./src/plugins/github-cards";
+import { satteriKatexPlugin } from "./src/plugins/katex";
 import {
 	satteriAutolinkHeadingsPlugin,
 	satteriExternalLinksPlugin,
