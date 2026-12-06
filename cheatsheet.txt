@@ -14,21 +14,10 @@ pnpm preview
 ## type & content check
 pnpm check
 
-## new post: no CLI needed, create a folder with index.md
-## images go in the same folder
-content/posts/<post-name>/index.md
+## new post: creates content/posts/<post-name>/index.md
+pnpm new-post <post-name>
 
----
-title: "Post title"
-description: "One-line summary"
-publishDate: "2026-12-02T21:00:00+08:00"
-tags: ["tag1", "tag2"]
----
-
-## new note
-content/notes/<note-name>.md
-
----
-title: "Note title"
-publishDate: "2026-12-02T21:00:00+08:00"
----
+## new note: creates content/notes/<note-name>.md
+## --folder creates content/notes/<note-name>/index.md for notes with images
+pnpm new-note <note-name>
+pnpm new-note <note-name> --folder

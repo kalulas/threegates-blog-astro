@@ -11,7 +11,9 @@
 		"preview": "astro preview",
 		"check": "astro check && biome check",
 		"lint": "biome check --write",
-		"format": "prettier -w . --cache"
+		"format": "prettier -w . --cache",
+		"new-post": "node scripts/new.ts post",
+		"new-note": "node scripts/new.ts note"
 	},
 	"dependencies": {
 		"@astrojs/markdown-satteri": "^0.4.1",
