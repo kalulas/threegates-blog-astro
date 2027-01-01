@@ -21,7 +21,7 @@
 		"@astrojs/rss": "4.0.20",
 		"@astrojs/sitemap": "3.7.7",
 		"@expressive-code/plugin-line-numbers": "^0.44.4",
-		"@fontsource-variable/noto-sans-sc": "^5.3.1",
+		"@fontsource-variable/noto-sans-sc": "^6.0.1",
 		"@iconify-json/simple-icons": "^1.2.105",
 		"@pagefind/component-ui": "^1.6.0",
 		"@tailwindcss/vite": "4.3.5",
